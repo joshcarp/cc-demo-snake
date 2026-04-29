@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="game">
+        <header>
+          <h1>SNAKE</h1>
+          <div class="score">SCORE <span id="score">0</span></div>
+        </header>
+        <div class="canvas-wrap">
+          <canvas id="board" width="600" height="600"></canvas>
+          <div id="overlay" class="overlay hidden">
+            <div class="panel">
+              <h2 id="overlay-title">PRESS SPACE TO START</h2>
+              <p id="overlay-sub">Arrow keys or WASD to move.</p>
+              <form id="submit-form" class="hidden">
+                <label>
+                  YOUR NAME
+                  <input
+                    id="name-input"
+                    type="text"
+                    maxlength="12"
+                    autocomplete="off"
+                    required
+                  />
+                </label>
+                <button type="submit">SAVE SCORE</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+      <aside class="leaderboard">
+        <h2>HIGH SCORES</h2>
+        <ol id="scores"></ol>
+        <p class="hint">In-memory only &mdash; resets on cold start.</p>
+      </aside>
+    </main>
+    <script src="/static/game.js"></script>
+  </body>
+</html>

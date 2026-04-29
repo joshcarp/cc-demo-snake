@@ -1,0 +1,189 @@
+:root {
+  --bg: #0a0e0a;
+  --fg: #c9ffd5;
+  --neon: #39ff7a;
+  --neon-dim: #1f7a3a;
+  --danger: #ff4d6d;
+  --panel: #111811;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+
+main {
+  display: flex;
+  gap: 32px;
+  padding: 32px;
+  min-height: 100%;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.game header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 28px;
+  letter-spacing: 6px;
+  margin: 0;
+  color: var(--neon);
+  text-shadow: 0 0 8px rgba(57, 255, 122, 0.6);
+}
+
+h2 {
+  letter-spacing: 3px;
+  color: var(--neon);
+  margin: 0 0 12px 0;
+  font-size: 16px;
+}
+
+.score {
+  letter-spacing: 2px;
+  font-size: 14px;
+  color: var(--fg);
+}
+.score span {
+  color: var(--neon);
+  font-weight: bold;
+  margin-left: 6px;
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 600px;
+  height: 600px;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  background: #050805;
+  border: 2px solid var(--neon-dim);
+  box-shadow: 0 0 24px rgba(57, 255, 122, 0.15);
+  image-rendering: pixelated;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 8, 5, 0.82);
+  backdrop-filter: blur(2px);
+}
+.overlay.hidden { display: none; }
+
+.panel {
+  text-align: center;
+  padding: 24px 32px;
+  border: 1px solid var(--neon-dim);
+  background: var(--panel);
+  min-width: 260px;
+}
+.panel h2 {
+  margin-bottom: 8px;
+}
+.panel p {
+  margin: 0 0 16px 0;
+  color: var(--fg);
+  opacity: 0.8;
+  font-size: 13px;
+}
+
+#submit-form.hidden { display: none; }
+#submit-form label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  color: var(--neon);
+}
+#submit-form input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 10px;
+  background: #050805;
+  border: 1px solid var(--neon-dim);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+}
+#submit-form input:focus {
+  outline: none;
+  border-color: var(--neon);
+  box-shadow: 0 0 8px rgba(57, 255, 122, 0.4);
+}
+#submit-form button {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  color: var(--neon);
+  border: 1px solid var(--neon);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+#submit-form button:hover {
+  background: var(--neon);
+  color: var(--bg);
+}
+
+.leaderboard {
+  width: 240px;
+  padding: 20px;
+  border: 1px solid var(--neon-dim);
+  background: var(--panel);
+}
+.leaderboard ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: rank;
+}
+.leaderboard li {
+  counter-increment: rank;
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 13px;
+  border-bottom: 1px dashed rgba(57, 255, 122, 0.15);
+}
+.leaderboard li::before {
+  content: counter(rank, decimal-leading-zero) ".";
+  color: var(--neon-dim);
+  margin-right: 10px;
+}
+.leaderboard li .nm { flex: 1; }
+.leaderboard li .sc { color: var(--neon); font-weight: bold; }
+.leaderboard .empty {
+  color: var(--neon-dim);
+  font-style: italic;
+  font-size: 12px;
+  padding: 8px 0;
+}
+.hint {
+  margin-top: 16px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--neon-dim);
+  opacity: 0.7;
+}
